@@ -1,0 +1,9 @@
+{
+  "name": "tweaker-netbooster-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Android Simulator & Live Network Preview for Tweaker NetBooster",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tweaker Studio - Android Network Booster</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="project-info">
+      <div class="brand-chip">ANDROID 7.0 - 17 (API 24-37) | KOTLIN + COMPOSE</div>
+      <h1>Tweaker <span>Studio</span></h1>
+      <p id="asideLead" class="lead"></p>
+
+      <div class="arch-cards">
+        <div class="arch-card">
+          <div class="arch-badge blue" style="font-weight:800;font-size:11px;">DNS</div>
+          <div>
+            <h3 id="asideCard1Title"></h3>
+            <p id="asideCard1Body"></p>
+          </div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-badge purple" style="font-weight:800;font-size:11px;">TCP</div>
+          <div>
+            <h3 id="asideCard2Title"></h3>
+            <p id="asideCard2Body"></p>
+          </div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-badge emerald" style="font-weight:800;font-size:11px;">I18N</div>
+          <div>
+            <h3 id="asideCard3Title"></h3>
+            <p id="asideCard3Body"></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="phone-stage">
+      <div class="android-frame">
+        <div class="android-statusbar">
+          <span id="clockText">9:41</span>
+          <div class="notch-pill"></div>
+          <div class="status-icons">
+            <span id="vpnKeyBadge" class="vpn-badge hidden">VPN</span>
+            <span style="font-size:10px;font-weight:700;">5G</span>
+            <span style="font-size:10px;font-weight:700;">100%</span>
+          </div>
+        </div>
+
+        <header class="app-header">
+          <div class="brand-left">
+            <div class="avatar-circle">T</div>
+            <div class="brand-titles">
+              <div class="app-title">Tweaker Studio</div>
+              <div id="statusBanner" class="status-banner"></div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="langSwitchBtn" class="pill-btn" title="Switch Language">ID</button>
+            <button id="masterOrbBtn" class="dark-circle-btn" style="font-size:10px;font-weight:800;width:auto;padding:0 12px;border-radius:999px;" title="Toggle Split-Route Boost">OFF</button>
+          </div>
+        </header>
+
+        <div id="vpnModal" class="vpn-modal hidden">
+          <div class="vpn-dialog">
+            <div id="vpnModalTitle" class="vpn-dialog-header"></div>
+            <p id="vpnModalBody"></p>
+            <div class="vpn-dialog-actions">
+              <button id="btnCancelVpn" class="btn-text"></button>
+              <button id="btnAllowVpn" class="btn-primary-sm"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-content">
+          <section id="tab-0" class="tab-panel active">
+            <div class="white-card">
+              <div class="card-row-between">
+                <span id="lblMetricPing" class="subtle-label">Live Latency</span>
+                <button id="heroBoostBadge" class="status-chip">STANDBY</button>
+              </div>
+              <div class="big-kpi-row">
+                <span id="orbPing" class="big-kpi">--</span>
+                <span class="kpi-unit">ms</span>
+              </div>
+              <div class="trend-row">
+                <span id="trendPct" class="trend-up">100% OK</span>
+                <span id="orbDesc" class="trend-sub">1.1.1.1</span>
+              </div>
+
+              <canvas id="pingCanvas" width="320" height="110"></canvas>
+
+              <div class="time-chips">
+                <button class="t-chip">30S</button>
+                <button class="t-chip">1M</button>
+                <button class="t-chip">2M</button>
+                <button class="t-chip">5M</button>
+                <button class="t-chip active">LIVE</button>
+              </div>
+            </div>
+
+            <div class="bento-grid">
+              <div id="bentoDns" class="white-card bento-tile">
+                <div class="sq-icon blue" style="font-size:10px;font-weight:800;width:auto;padding:0 8px;display:inline-flex;">DNS</div>
+                <div id="bentoTitle1" class="bento-label">Ads Blocked</div>
+                <div class="bento-val-row">
+                  <span id="dnsAccelCount" class="bento-num">0</span>
+                  <span id="adShieldBadge" class="trend-up-sm">62k+ rules</span>
+                </div>
+              </div>
+
+              <div id="bentoJitter" class="white-card bento-tile">
+                <div class="sq-icon sky" style="font-size:10px;font-weight:800;width:auto;padding:0 8px;display:inline-flex;">RTT</div>
+                <div id="lblMetricJitter" class="bento-label">Jitter</div>
+                <div class="bento-val-row">
+                  <span id="metricJitter" class="bento-num">0.0</span>
+                  <span class="trend-up-sm">ms</span>
+                </div>
+              </div>
+
+              <div id="bentoAntiLag" class="white-card bento-tile">
+                <div class="sq-icon purple" style="font-size:10px;font-weight:800;width:auto;padding:0 8px;display:inline-flex;">LOCK</div>
+                <div id="bentoTitle3" class="bento-label">Anti-Lag Lock</div>
+                <div class="bento-val-row">
+                  <span id="antiLagVal" class="bento-num">OFF</span>
+                  <span id="hbBadge" class="trend-up-sm">0 hb</span>
+                </div>
+              </div>
+
+              <div id="bentoMtu" class="white-card bento-tile">
+                <div class="sq-icon navy" style="font-size:10px;font-weight:800;width:auto;padding:0 8px;display:inline-flex;">LINK</div>
+                <div id="lblMetricNet" class="bento-label">Network</div>
+                <div class="bento-val-row">
+                  <span id="metricNet" class="bento-num">5G</span>
+                  <span id="mtuBadge" class="trend-up-sm">1472B</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="lblProfilesHeading" class="section-heading"></div>
+            <div id="profileList" class="stack-list"></div>
+          </section>
+
+          <section id="tab-1" class="tab-panel">
+            <div class="white-card">
+              <div class="card-row-between">
+                <div style="padding-right: 10px;">
+                  <h3 id="lblAdShieldTitle">Universal AdShield (62,530 Rules)</h3>
+                  <p id="lblAdShieldDesc" class="muted-p">Blocks ALL system ads: Android apps, browsers, gambling/slot banners, ISP injectors, Shopee Ads &amp; trackers across IPv4/IPv6.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleAdShieldSwitch" checked />
+                  <span class="slider-toggle"></span>
+                </label>
+              </div>
+              <div class="soft-strip" style="margin-top: 10px;">
+                <div style="padding-right: 8px;">
+                  <div id="lblShopeeLockTitle" style="font-weight: 600; color: #0f172a; font-size: 0.72rem;">Strict Mode: Block Forced Shopee Auto-Open</div>
+                  <div id="lblShopeeLockDesc" style="font-size: 0.65rem; color: #64748b;">Pause temporarily when shopping inside Shopee</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleShopeeLockSwitch" />
+                  <span class="slider-toggle"></span>
+                </label>
+              </div>
+              <div style="display:flex; gap:6px; margin-top:10px;">
+                <input id="customBlockInput" class="clean-input" type="text" placeholder="Add custom domain (e.g. iklan.xyz)" style="margin:0; flex:1;" />
+                <button id="btnAddCustomBlock" class="btn-primary-sm" style="white-space:nowrap;">Block</button>
+              </div>
+              <div id="customBlockList" style="margin-top:6px; font-size:0.7rem; color:#0f172a;"></div>
+            </div>
+
+            <div class="white-card">
+              <div class="card-row-between">
+                <div>
+                  <h3 id="lblSmartDnsTitle">DNS Resolver Rank</h3>
+                  <div class="powered-sub">UDP/53 &amp; TCP/53 Anycast Probe</div>
+                </div>
+                <button id="btnBenchmarkAll" class="scan-pill">Scan</button>
+              </div>
+
+              <div id="dnsPodium" class="podium-row"></div>
+              <div id="dnsRestList" class="rank-table"></div>
+            </div>
+
+            <div class="white-card">
+              <div id="lblActionsCard" class="subtle-label">Filtered &amp; Accelerated DNS Queries</div>
+              <div id="bigDnsCount" class="big-kpi-md">0</div>
+              <div class="trend-row" style="margin-bottom: 14px;">
+                <span class="trend-sub">/32 split-route active</span>
+              </div>
+              <div id="pillBarsContainer" class="pill-bars"></div>
+            </div>
+          </section>
+
+          <section id="tab-2" class="tab-panel">
+            <div class="white-card">
+              <div class="card-row-between">
+                <div style="padding-right: 10px;">
+                  <h3 id="lblStabilizerTitle"></h3>
+                  <p id="lblStabilizerDesc" class="muted-p"></p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleStabilizerSwitch" />
+                  <span class="slider-toggle"></span>
+                </label>
+              </div>
+              <div class="soft-info-strip">
+                <span><span id="lblHbPrefix">Heartbeats</span>: <strong id="hbCount">0</strong></span>
+                <span>MTU: <strong id="mtuInline">1472</strong></span>
+              </div>
+            </div>
+
+            <div class="white-card">
+              <div class="card-row-between">
+                <strong id="lblIntervalTitle"></strong>
+                <span id="intervalValText" class="blue-tag">1500 ms</span>
+              </div>
+              <p id="lblIntervalDesc" class="muted-p"></p>
+              <input type="range" id="intervalSlider" min="800" max="5000" step="100" value="1500" class="range-input" />
+            </div>
+
+            <div class="white-card">
+              <div class="card-row-between">
+                <strong id="lblMtuTitle"></strong>
+                <span id="mtuValText" class="emerald-tag">1472 bytes</span>
+              </div>
+              <p id="lblMtuDesc" class="muted-p"></p>
+              <input type="range" id="mtuSlider" min="1280" max="1500" step="4" value="1472" class="range-input emerald-range" />
+            </div>
+          </section>
+
+          <section id="tab-3" class="tab-panel">
+            <div class="white-card">
+              <h3 id="lblDlTitle"></h3>
+              <p id="lblDlDesc" class="muted-p"></p>
+              <input id="dlUrlInput" type="text" class="url-input" value="/api/turbo-sample.bin?mb=8" />
+              <div class="card-row-between" style="margin-top: 12px;">
+                <span id="lblDlStreams" class="subtle-label"></span>
+                <div class="stream-chips">
+                  <button class="chip-btn" data-streams="4">4x</button>
+                  <button class="chip-btn active" data-streams="8">8x</button>
+                  <button class="chip-btn" data-streams="16">16x</button>
+                </div>
+              </div>
+              <button id="btnStartTurboDl" class="btn-blue full-w"></button>
+            </div>
+
+            <div class="white-card">
+              <div class="card-row-between">
+                <strong id="dlFileNameText" style="font-size: 13px;">Tweaker_Test_Archive_8MB.bin</strong>
+                <strong id="dlSpeedText" class="trend-up" style="font-size: 14px;">0.0 Mbps</strong>
+              </div>
+              <div class="progress-bar-bg" style="margin-top: 10px;">
+                <div id="dlMainProgress" class="progress-bar-fill"></div>
+              </div>
+              <div class="card-row-between" style="font-size: 11px; margin-bottom: 6px;">
+                <span id="dlBytesText" class="blue-tag">0.0 / 8.0 MB</span>
+                <strong id="dlPctText">0%</strong>
+              </div>
+              <div id="dlSegmentGrid" class="segment-grid"></div>
+              <div id="dlStatusNote" class="soft-caption-box"></div>
+            </div>
+          </section>
+
+          <section id="tab-4" class="tab-panel">
+            <div class="white-card">
+              <div id="lblAuthorityTitle" class="subtle-label">Network Quality Score</div>
+              <div class="gauge-wrap">
+                <canvas id="gaugeCanvas" width="250" height="135"></canvas>
+                <div class="gauge-center-text">
+                  <div>
+                    <span id="authorityScoreVal" class="gauge-big">0.0</span>
+                    <span class="gauge-denom">/100</span>
+                  </div>
+                  <div class="trend-up-sm">Real-time RTT &amp; jitter telemetry</div>
+                </div>
+              </div>
+              <div id="lblAuthorityCaption" class="soft-caption-box"></div>
+            </div>
+
+            <div class="white-card">
+              <div id="lblSpeedHeading" class="subtle-label"></div>
+              <div class="speed-gauges">
+                <div class="gauge-col">
+                  <span id="lblDownload" class="g-label">DOWNLOAD</span>
+                  <span id="downSpeedVal" class="g-num blue-num">0.0</span>
+                  <span class="g-unit">Mbps</span>
+                </div>
+                <div class="gauge-col">
+                  <span id="lblUpload" class="g-label">UPLOAD</span>
+                  <span id="upSpeedVal" class="g-num emerald-num">0.0</span>
+                  <span class="g-unit">Mbps</span>
+                </div>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="speedProgressFill" class="progress-bar-fill"></div>
+              </div>
+              <div id="speedStageText" class="muted-center"></div>
+              <button id="btnRunSpeedTest" class="btn-blue full-w"></button>
+            </div>
+
+            <div class="white-card">
+              <h3 id="lblDiagHeading"></h3>
+              <div class="diag-list">
+                <div class="diag-row"><span id="lblDiagTransport"></span><strong id="diagTransport">Wi-Fi / 5G (wlan0)</strong></div>
+                <div class="diag-row"><span id="lblDiagIp"></span><strong id="diagIp">192.168.1.24</strong></div>
+                <div class="diag-row"><span id="lblDiagDns"></span><strong id="diagDns">1.1.1.1 (Cloudflare)</strong></div>
+                <div class="diag-row"><span id="lblDiagMtu"></span><strong id="diagMtu">1472 bytes</strong></div>
+                <div class="diag-row"><span id="lblDiagValid"></span><strong id="valDiagValid" class="trend-up"></strong></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <nav class="android-bottom-nav">
+          <button class="nav-item active" data-tab="0">
+            <span class="nav-ico" style="font-size:10px;font-weight:800;">01</span>
+            <span id="navLbl0">Home</span>
+          </button>
+          <button class="nav-item" data-tab="1">
+            <span class="nav-ico" style="font-size:10px;font-weight:800;">02</span>
+            <span id="navLbl1">DNS Rank</span>
+          </button>
+          <button class="nav-item" data-tab="2">
+            <span class="nav-ico" style="font-size:10px;font-weight:800;">03</span>
+            <span id="navLbl2">Anti-Lag</span>
+          </button>
+          <button class="nav-item" data-tab="3">
+            <span class="nav-ico" style="font-size:10px;font-weight:800;">04</span>
+            <span id="navLbl3">Download</span>
+          </button>
+          <button class="nav-item" data-tab="4">
+            <span class="nav-ico" style="font-size:10px;font-weight:800;">05</span>
+            <span id="navLbl4">Score</span>
+          </button>
+        </nav>
+
+        <div class="gesture-bar"><span></span></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
