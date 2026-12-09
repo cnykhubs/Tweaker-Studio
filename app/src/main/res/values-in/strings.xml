@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tweaker NetBooster</string>
+    <string name="vpn_notification_channel">Tweaker Optimizer Aktif</string>
+    <string name="stabilizer_notification_channel">Ping Stabilizer Keep-Alive</string>
+    <string name="download_notification_channel">Turbo Multi-Thread Downloader</string>
+    <string name="vpn_notif_title">Tweaker Boost Aktif | %1$s</string>
+    <string name="vpn_notif_body">DNS %1$s | MTU %2$d | Split-Route Zero Overhead</string>
+    <string name="vpn_notif_stop">Berhenti</string>
+    <string name="stabilizer_notif_title">Ping Stabilizer Aktif (Anti-Lag)</string>
+    <string name="stabilizer_notif_body">Kunci Wi-Fi Low-Latency + Keep-Alive %1$dms ke %2$s</string>
+    <string name="download_notif_title">Turbo Mengunduh | %1$s</string>
+    <string name="download_notif_body">%1$d%% (%2$.1f Mbps) | %3$d koneksi paralel</string>
+</resources>
